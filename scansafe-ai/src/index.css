@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0f1c;
+  --color-card: rgba(17, 25, 40, 0.75);
+  --color-primary: #0ea5e9;
+  --color-neon: #38bdf8;
+  --color-danger: #ef4444;
+  --color-safe: #22c55e;
+  --color-warning: #eab308;
+
+  --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.1);
+  --shadow-neon: 0 0 10px rgba(56, 189, 248, 0.5), 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-200 antialiased min-h-screen overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.08), transparent 25%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card backdrop-blur-md border border-slate-700/50 rounded-2xl shadow-glass;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-2 bg-primary hover:bg-neon text-white font-medium rounded-lg transition-all duration-300 shadow-neon hover:shadow-[0_0_15px_rgba(56,189,248,0.7)];
+  }
+  
+  .nav-item {
+    @apply flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-300 text-slate-400 hover:text-neon hover:bg-slate-800/50;
+  }
+  
+  .nav-item.active {
+    @apply text-neon bg-slate-800/80 border-r-2 border-neon font-medium;
+  }
+}

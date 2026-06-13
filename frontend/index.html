@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASPIDA — AI Cybersecurity Platform</title>
+  <meta name="description" content="ASPIDA is an AI-powered cybersecurity platform for real-time scam link detection, threat intelligence, and digital safety." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L4 8v8c0 7.18 5.12 13.9 12 15.4C22.88 29.9 28 23.18 28 16V8L16 2z" stroke="url(#shield-grad)" stroke-width="2" fill="none"/>
+          <path d="M12 16l3 3 5-6" stroke="url(#shield-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="shield-grad" x1="4" y1="2" x2="28" y2="31.4">
+              <stop stop-color="#00d4ff"/>
+              <stop offset="1" stop-color="#7b2ff7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">ASPIDA</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="scan" id="nav-scan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Scan</span>
+      </a>
+      <a href="#" class="nav-item" data-page="history" id="nav-history">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>History</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics" id="nav-analytics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+      <a href="#" class="nav-item" data-page="ethics" id="nav-ethics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Ethics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Protected</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="bottom-nav" id="bottomNav">
+    <a href="#" class="bottom-nav-item active" data-page="dashboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="scan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Scan</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="history">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>History</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="analytics">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Analytics</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ========== DASHBOARD PAGE ========== -->
+    <section class="page active" id="page-dashboard">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Security Dashboard</h1>
+          <p class="page-subtitle">Cloud-Synced Threat Intelligence</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-icon" id="btn-notifications" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-total-scanned">
+          <div class="stat-icon stat-icon--blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-target="14832">0</span>
+            <span class="stat-label">Total Scanned</span>
+          </div>
+          <div class="stat-trend stat-trend--up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +12.5%
+          </div>
+        </div>
+
+        <div class="stat-card" id="stat-threats-found">
+          <div class="stat-icon stat-icon--red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-target="847">0</span>
+            <span class="stat-label">Threats Found</span>
+          </div>
+          <div class="stat-trend stat-trend--down">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+            -3.2%
+          </div>
+        </div>
+
+        <div class="stat-card" id="stat-detection-rate">
+          <div class="stat-icon stat-icon--green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-target="99.2" data-suffix="%">0</span>
+            <span class="stat-label">Detection Rate</span>
+          </div>
+          <div class="stat-trend stat-trend--up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +0.8%
+          </div>
+        </div>
+
+        <div class="stat-card" id="stat-safe-links">
+          <div class="stat-icon stat-icon--purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-target="13985">0</span>
+            <span class="stat-label">Safe Links</span>
+          </div>
+          <div class="stat-trend stat-trend--up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            +15.1%
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="glass-card chart-card">
+        <div class="chart-header">
+          <h2 class="chart-title">Scam Link Trends</h2>
+          <span class="chart-period">Last 7 Days</span>
+        </div>
+        <canvas id="trendChart" height="280"></canvas>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-section">
+        <button class="btn-primary btn-glow" id="cta-scan-now" onclick="navigateTo('scan')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Scan a Link Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== SCAN PAGE ========== -->
+    <section class="page" id="page-scan">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Link Scanner</h1>
+          <p class="page-subtitle">AI-Powered Threat Detection</p>
+        </div>
+      </header>
+
+      <div class="scan-container">
+        <div class="glass-card scan-input-card">
+          <div class="scan-input-wrapper">
+            <svg class="scan-input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <input type="url" class="scan-input" id="scan-url-input" placeholder="Paste a suspicious URL here..." autocomplete="off" />
+          </div>
+
+          <div class="platform-filters">
+            <button class="platform-chip active" data-platform="all">All</button>
+            <button class="platform-chip" data-platform="whatsapp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp
+            </button>
+            <button class="platform-chip" data-platform="instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </button>
+            <button class="platform-chip" data-platform="telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              Telegram
+            </button>
+            <button class="platform-chip" data-platform="sms">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              SMS
+            </button>
+            <button class="platform-chip" data-platform="manual">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Manual
+            </button>
+          </div>
+
+          <button class="btn-primary btn-glow btn-scan" id="btn-scan" onclick="performScan()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Scan Now
+          </button>
+        </div>
+
+        <!-- Scan Loading -->
+        <div class="scan-loading hidden" id="scan-loading">
+          <div class="pulse-ring"></div>
+          <p>Analyzing URL with AI Engine...</p>
+        </div>
+
+        <!-- Scan Result -->
+        <div class="scan-result hidden" id="scan-result">
+          <div class="glass-card result-card">
+            <div class="risk-score-container">
+              <div class="risk-score-ring" id="risk-score-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle class="ring-bg" cx="60" cy="60" r="52" />
+                  <circle class="ring-progress" cx="60" cy="60" r="52" id="risk-ring-progress" />
+                </svg>
+                <div class="risk-score-value" id="risk-score-value">0</div>
+              </div>
+              <div class="risk-label" id="risk-label">Analyzing...</div>
+            </div>
+
+            <div class="result-badges" id="result-badges">
+              <!-- Dynamic badges injected here -->
+            </div>
+
+            <div class="result-explanation" id="result-explanation">
+              <!-- Dynamic explanation -->
+            </div>
+
+            <div class="glass-card domain-info-card" id="domain-info">
+              <h3>Domain Information</h3>
+              <div class="domain-details" id="domain-details">
+                <!-- Dynamic domain info -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HISTORY PAGE ========== -->
+    <section class="page" id="page-history">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Scan History</h1>
+          <p class="page-subtitle">Review your past scans</p>
+        </div>
+      </header>
+
+      <div class="glass-card history-filters-card">
+        <div class="history-filters">
+          <div class="filter-group">
+            <label class="filter-label">Platform</label>
+            <select class="filter-select" id="filter-platform">
+              <option value="all">All Platforms</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Telegram">Telegram</option>
+              <option value="SMS">SMS</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Risk Level</label>
+            <select class="filter-select" id="filter-risk">
+              <option value="all">All Levels</option>
+              <option value="Safe">Safe</option>
+              <option value="Suspicious">Suspicious</option>
+              <option value="Scam">Scam</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card table-card">
+        <div class="table-wrapper">
+          <table class="data-table" id="history-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>URL</th>
+                <th>Risk Level</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ANALYTICS PAGE ========== -->
+    <section class="page" id="page-analytics">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Analytics</h1>
+          <p class="page-subtitle">Threat landscape overview</p>
+        </div>
+      </header>
+
+      <div class="analytics-grid">
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Scam Distribution by Platform</h2>
+          </div>
+          <div class="chart-container-pie">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Scam Links per Platform</h2>
+          </div>
+          <div class="chart-container-bar">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card insight-card">
+          <div class="insight-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div class="insight-content">
+            <h3>Key Insight</h3>
+            <p>Most scam links detected from <strong>WhatsApp</strong> — accounting for 42% of total threats identified this month. Users should exercise extra caution with shared links on this platform.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SETTINGS PAGE ========== -->
+    <section class="page" id="page-settings">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Customize your experience</p>
+        </div>
+      </header>
+
+      <div class="settings-grid">
+        <!-- Profile Card -->
+        <div class="glass-card profile-card">
+          <div class="profile-avatar-large">
+            <span>A</span>
+          </div>
+          <h2 class="profile-name">Admin User</h2>
+          <p class="profile-email">admin@aspida.io</p>
+          <span class="badge badge-green">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Protected
+          </span>
+        </div>
+
+        <!-- Notifications -->
+        <div class="glass-card settings-section">
+          <h3 class="settings-section-title">Notifications</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Security Alerts</span>
+              <span class="setting-desc">Get notified when threats are detected</span>
+            </div>
+            <label class="toggle" id="toggle-security-alerts">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Threat Notifications</span>
+              <span class="setting-desc">Receive daily threat summary reports</span>
+            </div>
+            <label class="toggle" id="toggle-threat-notifications">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Dark Mode</span>
+              <span class="setting-desc">Use dark theme across the app</span>
+            </div>
+            <label class="toggle" id="toggle-dark-mode">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="glass-card settings-section">
+          <h3 class="settings-section-title">Preferences</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Language</span>
+              <span class="setting-desc">Choose your preferred language</span>
+            </div>
+            <select class="filter-select setting-select" id="setting-language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="glass-card settings-section">
+          <h3 class="settings-section-title">About</h3>
+          <div class="setting-row">
+            <span class="setting-name">Version</span>
+            <span class="setting-value">2.4.1</span>
+          </div>
+          <div class="setting-row clickable" onclick="window.open('#','_blank')">
+            <span class="setting-name">Privacy Policy</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div class="setting-row clickable" onclick="window.open('#','_blank')">
+            <span class="setting-name">Terms of Service</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div class="setting-row clickable" onclick="navigateTo('ethics')">
+            <span class="setting-name">Ethics & Inclusivity</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ETHICS PAGE ========== -->
+    <section class="page" id="page-ethics">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Ethics & Inclusivity</h1>
+          <p class="page-subtitle">Our commitment to responsible AI</p>
+        </div>
+      </header>
+
+      <div class="ethics-grid">
+        <div class="glass-card ethics-card">
+          <div class="ethics-icon ethics-icon--blue">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Privacy First</h3>
+          <p>We do not access personal messages. Only user-shared links are processed through our secure, encrypted pipeline.</p>
+        </div>
+
+        <div class="glass-card ethics-card">
+          <div class="ethics-icon ethics-icon--purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="12" cy="15" r="2"/></svg>
+          </div>
+          <h3>Responsible AI</h3>
+          <p>AI provides suggestions, not absolute decisions. Our models are continuously audited and designed to reduce bias across all demographics.</p>
+        </div>
+
+        <div class="glass-card ethics-card">
+          <div class="ethics-icon ethics-icon--green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Inclusivity</h3>
+          <p>Simple interface with clear results accessible to all users regardless of technical expertise, language, or ability.</p>
+        </div>
+
+        <div class="glass-card ethics-card">
+          <div class="ethics-icon ethics-icon--cyan">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Transparency</h3>
+          <p>We clearly explain detection results so users understand why a link was flagged and can make informed decisions.</p>
+        </div>
+
+        <div class="glass-card ethics-card ethics-card--full">
+          <div class="ethics-icon ethics-icon--amber">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Ethical Use</h3>
+          <p>This application must not be used for harmful, malicious, or illegal activities. We are committed to building technology that protects and empowers every individual.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile menu overlay -->
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- Mobile hamburger -->
+  <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
